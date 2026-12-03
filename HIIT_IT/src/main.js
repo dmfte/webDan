@@ -1,7 +1,9 @@
 // Wires dials, engine, audio and UI together. App states:
 // idle -> leadIn -> running -> finished -> idle (Stop from any active state -> idle).
 import './components/retro-dial.js';
-import { AUDIO, HAPTICS, THEMES, DEFAULT_THEME, ALERT_MODES } from './config.js';
+import './components/apple-timer.js';
+import './components/sand-glass.js';
+import { AUDIO, HAPTICS, GRAPHICS, DEFAULT_GRAPHIC, ALERT_MODES } from './config.js';
 import {
   buildTimeline, cuesOf, vibeCuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
 } from './engine/timeline.js';
@@ -69,15 +71,40 @@ function persist() {
   });
 }
 
-for (const dial of Object.values(dials)) {
+function wire(dial) {
   dial.addEventListener('input', () => renderButton());
   dial.addEventListener('change', () => { renderButton(); persist(); });
 }
+Object.values(dials).forEach(wire);
+
+// ---- graphics -------------------------------------------------------------
+
+const graphicById = (id) => GRAPHICS.find((g) => g.id === id) || GRAPHICS.find((g) => g.id === DEFAULT_GRAPHIC);
+let graphic = graphicById(storage.loadGraphic()).id;
+
+// Swap the three controls for another graphic, keeping values and units.
+function mountGraphic(id) {
+  const { tag } = graphicById(id);
+  for (const name of ['work', 'rest', 'rounds']) {
+    const old = dials[name];
+    if (old.localName === tag) continue;
+    const el = document.createElement(tag);
+    for (const attr of ['name', 'label', 'units']) el.setAttribute(attr, old.getAttribute(attr));
+    el.setAttribute('unit', old.unit);
+    el.setAttribute('value', old.value);
+    old.replaceWith(el);
+    wire(el);
+    dials[name] = el;
+  }
+  document.documentElement.dataset.graphic = id;
+}
+mountGraphic(graphic);
 
 // ---- button ---------------------------------------------------------------
 
 function renderButton(live) {
   goBtn.dataset.state = state;
+  lockGraphics(state === 'leadIn' || state === 'running');
   if (state === 'idle') {
     goLabel.textContent = 'INICIAR';
     goSub.textContent = summary();
@@ -120,7 +147,12 @@ function frame(elapsed) {
     });
   }
   const round = Math.max(1, st.round);
-  dials.rounds.showLive({ value: round, text: `${round}/${session.rounds}`, unitText: 'RONDA' });
+  dials.rounds.showLive({
+    value: round,
+    fraction: (session.rounds - round + 1) / session.rounds, // rounds left (hourglass)
+    text: `${round}/${session.rounds}`,
+    unitText: 'RONDA',
+  });
   renderButton(st);
 }
 
@@ -211,43 +243,76 @@ goBtn.addEventListener('click', toggle);
 document.addEventListener('keydown', (e) => {
   if (e.code !== 'Space' || e.repeat) return;
   const a = document.activeElement;
-  if (a && (a.closest('retro-dial, button, input, dialog, a, select, textarea'))) return;
+  if (a && (a.closest('.timer, button, input, dialog, a, select, textarea'))) return;
   e.preventDefault();
   toggle();
 });
 
-// ---- config menu: theme picker ---------------------------------------------
+// ---- config menu: graphic + palette ---------------------------------------
 
 const configMenu = $('#config');
 const themeList = $('#theme-list');
+const graphicList = $('#graphic-list');
 
-function applyTheme(id) {
-  const theme = THEMES.some((t) => t.id === id) ? id : DEFAULT_THEME;
-  document.documentElement.dataset.theme = theme;
+function applyPalette(id) {
+  const { palettes } = graphicById(graphic);
+  const palette = palettes.some((p) => p.id === id) ? id : palettes[0].id;
+  document.documentElement.dataset.theme = palette;
   const color = getComputedStyle(document.documentElement).getPropertyValue('--theme-color').trim();
   if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
-  for (const input of themeList.querySelectorAll('input')) input.checked = input.value === theme;
-  return theme;
+  for (const input of themeList.querySelectorAll('input')) input.checked = input.value === palette;
+  return palette;
 }
 
-for (const { id, name } of THEMES) {
-  const label = document.createElement('label');
-  label.className = 'theme-opt';
-  label.innerHTML = `
-    <input type="radio" name="theme">
-    <span class="theme-swatch" aria-hidden="true">
-      <span class="sw-dial"><span class="sw-knob"></span></span>
-      <span class="sw-btn"></span>
-    </span>
-    <span class="theme-name"></span>`;
-  label.querySelector('input').value = id;
-  label.querySelector('.theme-swatch').dataset.theme = id;
-  label.querySelector('.theme-name').textContent = name;
-  themeList.append(label);
+// Palette cards preview the real control in that palette (inert, no events).
+function renderPalettes() {
+  const { tag, palettes } = graphicById(graphic);
+  themeList.replaceChildren();
+  for (const { id, name } of palettes) {
+    const label = document.createElement('label');
+    label.className = 'theme-opt';
+    label.innerHTML = `
+      <input type="radio" name="theme">
+      <span class="theme-swatch" aria-hidden="true" inert>
+        <${tag} class="sw-timer" name="work" label="" units="sec" unit="sec" value="40"></${tag}>
+        <span class="sw-btn"></span>
+      </span>
+      <span class="theme-name"></span>`;
+    label.querySelector('input').value = id;
+    label.querySelector('.theme-swatch').dataset.theme = id;
+    label.querySelector('.theme-name').textContent = name;
+    themeList.append(label);
+  }
 }
+
+for (const { id, name } of GRAPHICS) {
+  const label = document.createElement('label');
+  label.className = 'seg-opt';
+  label.innerHTML = '<input type="radio" name="graphic"><span></span>';
+  label.querySelector('input').value = id;
+  label.querySelector('input').checked = id === graphic;
+  label.querySelector('span').textContent = name;
+  graphicList.append(label);
+}
+
+function lockGraphics(on) {
+  $('#graphic-group').disabled = on;
+  $('#graphic-locked').hidden = !on;
+}
+
+graphicList.addEventListener('change', (e) => {
+  if (state === 'leadIn' || state === 'running') return;
+  graphic = graphicById(e.target.value).id;
+  storage.saveGraphic(graphic);
+  mountGraphic(graphic);
+  renderPalettes();
+  applyPalette(storage.loadPalette(graphic));
+  renderButton();
+  haptics.tick();
+});
 
 themeList.addEventListener('change', (e) => {
-  storage.saveTheme(applyTheme(e.target.value));
+  storage.savePalette(graphic, applyPalette(e.target.value));
   haptics.tick();
 });
 
@@ -275,7 +340,8 @@ configMenu.addEventListener('click', (e) => { if (e.target === configMenu) confi
 
 // ---- boot -----------------------------------------------------------------
 
-applyTheme(storage.loadTheme() || DEFAULT_THEME);
+renderPalettes();
+applyPalette(storage.loadPalette(graphic));
 
 renderButton();
 audio.loadSounds().then((ok) => { soundPlate.hidden = ok; });

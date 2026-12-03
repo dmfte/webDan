@@ -1,0 +1,66 @@
+/* Palette: apple-plastic ("Plástico") — glossy red two-piece plastic kitchen timer. */
+
+[data-theme="apple-plastic"] {
+  /* Surfaces */
+  --app-bg:            #dff1e8;
+  --app-bg-texture:    radial-gradient(circle at 20% 10%, #ffffff99, #ffffff00 45%);
+  --plate-bg:          linear-gradient(180deg, #5fb84a, #3f8f2c);
+  --plate-ink:         #ffffff;
+  --plate-edge:        #1d4a2a40;
+  --ink-muted:         #3f6b4e;
+  --theme-color:       #dff1e8;
+
+  /* Apple */
+  --apple-top-hi:      #ff9b8c;
+  --apple-top-mid:     #e3241b;
+  --apple-top-lo:      #7f0905;
+  --apple-bot-hi:      #ffa597;
+  --apple-bot-mid:     #d61f17;
+  --apple-bot-lo:      #6e0804;
+  --apple-band-edge:   #4a040266;
+  --apple-shine:       #ffffffcc;
+  --apple-shine-crisp: #ffffffd9;
+  --apple-ground:      #1d4a2a4d;
+  --apple-stem:        #3f8f2c;
+  --apple-stem-lit:    #a9e597;
+  --apple-leaf:        #4caf3a;
+  --apple-leaf-vein:   #2e7a21;
+  --apple-leaf-opacity: 1;
+  --apple-brush-opacity: 0;
+  --apple-streak-opacity: 0;
+  --apple-speck-opacity: 0;
+  --apple-seam:        #4a0402;
+  --apple-seam-lit:    #ff9d92b3;
+  --apple-ink:         #ffffff;
+  --apple-ink-minor:   #ffd6d0;
+  --apple-ink-shadow:  #4a040280;
+  --apple-pointer:     #ffffff;
+  --apple-outline:     #00000000;
+  --apple-outline-width: 0;
+
+  /* State */
+  --color-work-active: #ff3b2f;
+  --color-rest-active: #2f9e44;
+  --color-disabled-opacity: .5;
+  --focus-ring:        #1f6fe0;
+
+  /* Button */
+  --btn-bg:            radial-gradient(circle at 50% 30%, #5fb84a, #2f7a20 70%);
+  --btn-bg-running:    radial-gradient(circle at 50% 30%, #ffffff, #e3ece6 70%);
+  --btn-ink:           #ffffff;
+  --btn-ink-running:   #d61f17;
+  --btn-edge:          #1f5a14;
+  --btn-edge-running:  #9fbfab;
+  --btn-sheen:         #ffffff4d;
+  --btn-sub-running:   #1d4a2a;
+
+  /* Menu */
+  --menu-bg:           #f3faf6;
+  --menu-ink:          #1d3a28;
+  --menu-backdrop:     #1d3a2880;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .12em;
+}

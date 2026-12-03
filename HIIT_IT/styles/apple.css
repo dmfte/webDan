@@ -1,0 +1,145 @@
+/* <apple-timer> — reads tokens only. */
+
+.ap {
+  --glow: transparent;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ap[data-name="work"] { --glow: var(--color-work-active); }
+.ap[data-name="rest"] { --glow: var(--color-rest-active); }
+
+.ap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: filter 200ms ease;
+}
+.ap.is-active .ap-svg { filter: drop-shadow(0 0 2.4cqi var(--glow)); }
+
+/* Gradient stops */
+.ap-top-hi  { stop-color: var(--apple-top-hi); }
+.ap-top-mid { stop-color: var(--apple-top-mid); }
+.ap-top-lo  { stop-color: var(--apple-top-lo); }
+.ap-bot-hi  { stop-color: var(--apple-bot-hi); }
+.ap-bot-mid { stop-color: var(--apple-bot-mid); }
+.ap-bot-lo  { stop-color: var(--apple-bot-lo); }
+.ap-band-edge  { stop-color: var(--apple-band-edge); }
+.ap-band-clear { stop-color: var(--apple-band-edge); stop-opacity: 0; }
+.ap-shine-in  { stop-color: var(--apple-shine); }
+.ap-shine-out { stop-color: var(--apple-shine); stop-opacity: 0; }
+
+.ap-ground { fill: var(--apple-ground); }
+.ap-stem {
+  fill: none;
+  stroke: var(--apple-stem);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ap-stem-lit {
+  fill: none;
+  stroke: var(--apple-stem-lit);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  translate: -1.2px 0;
+}
+
+.ap-tex { pointer-events: none; }
+.ap-tex-brush  { fill: var(--apple-brush);  opacity: var(--apple-brush-opacity); }
+.ap-tex-streak { fill: var(--apple-streak); opacity: var(--apple-streak-opacity); }
+.ap-tex-speck  { fill: var(--apple-speck);  opacity: var(--apple-speck-opacity); }
+
+.ap-seam     { fill: none; stroke: var(--apple-seam); stroke-width: 2.6; }
+.ap-seam-lit { fill: none; stroke: var(--apple-seam-lit); stroke-width: 1; }
+
+.ap-tick { stroke: var(--apple-ink); stroke-width: 2.4; }
+.ap-tick-minor { stroke: var(--apple-ink-minor); stroke-width: 1.8; stroke-linecap: round; }
+.ap-num {
+  fill: var(--apple-ink);
+  font-family: var(--apple-font, var(--font-label));
+  font-weight: 500;
+  font-size: 15px;
+  text-anchor: middle;
+}
+.ap-marks {
+  transition: opacity var(--dur-marker-swap) ease;
+}
+.ap-marks.is-entering, .ap-marks.is-leaving { opacity: 0; }
+apple-timer[disabled] .ap:not(.is-active) .ap-marks { opacity: var(--color-disabled-opacity); }
+
+.ap-pointer { fill: var(--apple-pointer); }
+.ap-shine { pointer-events: none; }
+.ap-shine-crisp { fill: var(--apple-shine-crisp); }
+.ap-outline {
+  fill: none;
+  stroke: var(--apple-outline);
+  stroke-width: var(--apple-outline-width);
+  stroke-linejoin: round;
+}
+.ap-leaf {
+  fill: var(--apple-leaf);
+  stroke: var(--apple-outline);
+  stroke-width: calc(var(--apple-outline-width) * .75);
+  stroke-linejoin: round;
+  opacity: var(--apple-leaf-opacity);
+}
+.ap-leaf-vein {
+  fill: none;
+  stroke: var(--apple-leaf-vein);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: var(--apple-leaf-opacity);
+}
+
+/* Drag surface: sideways drags turn the drum, vertical swipes scroll */
+.ap-hit {
+  position: absolute;
+  inset: 4% 6% 2%;
+  border-radius: 48% 48% 46% 46%;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.ap.is-dragging .ap-hit { cursor: grabbing; }
+apple-timer[disabled] .ap-hit { cursor: default; }
+
+/* Readout (tap = sec/min) */
+.ap-read {
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  top: 73%;
+  height: 12%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.2cqi;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--apple-ink);
+  text-shadow: 0 1px 0 var(--apple-ink-shadow);
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: translate var(--dur-press) ease;
+}
+.ap-read:active:not(:disabled) { translate: 0 1px; }
+.ap-read.is-inert, .ap-read:disabled { cursor: default; }
+.ap-read .t-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 7cqi;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ap-read .t-unit {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 3cqi;
+  letter-spacing: var(--letter-label);
+}

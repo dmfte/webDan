@@ -93,47 +93,17 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10%;
+  gap: 6%;
   width: 100%;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   padding: 8px;
   border-radius: 8px;
   background: var(--app-bg-texture), var(--app-bg);
 }
-.sw-dial {
-  position: relative;
-  width: 52%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--dial-bezel);
-  box-shadow: var(--dial-bezel-shadow);
-}
-.sw-dial::before {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  background: var(--dial-face);
-}
-.sw-knob {
-  position: absolute;
-  inset: 16%;
-  border-radius: 50%;
-  box-shadow: var(--dial-knob-shadow);
-  background:
-    radial-gradient(circle closest-side, var(--dial-knob) 0 80%, transparent 82%),
-    repeating-conic-gradient(var(--dial-knob-grip) 0deg 6deg, var(--dial-knob) 6deg 12deg);
-  rotate: 40deg;
-}
-.sw-knob::after {
-  content: "";
-  position: absolute;
-  left: 46%;
-  top: 4%;
-  width: 8%;
-  height: 34%;
-  border-radius: 99px;
-  background: var(--dial-pointer);
+.theme-swatch .sw-timer {
+  width: 58%;
+  pointer-events: none;
 }
 .sw-btn {
   width: 64%;

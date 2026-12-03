@@ -77,14 +77,39 @@ export const HAPTICS = {
   },
 };
 
-// Theme picker. Each id has a file in styles/themes/<id>.css.
-export const THEMES = [
-  { id: 'retro-mechanical', name: 'Retro mecánico' },
-  { id: 'lab-white', name: 'Laboratorio' },
-  { id: 'night-cockpit', name: 'Cabina nocturna' },
-  { id: 'kitchen-70s', name: 'Cocina 70' },
+// Graphics (how the three controls are drawn) and their colour palettes.
+// Each palette id has a file in styles/themes/<graphic>/<id>.css. The first
+// palette is the graphic's default.
+export const GRAPHICS = [
+  {
+    id: 'knob', name: 'Perilla', tag: 'retro-dial',
+    palettes: [
+      { id: 'retro-mechanical', name: 'Retro mecánico' },
+      { id: 'lab-white', name: 'Laboratorio' },
+      { id: 'night-cockpit', name: 'Cabina nocturna' },
+      { id: 'kitchen-70s', name: 'Cocina 70' },
+    ],
+  },
+  {
+    id: 'apple', name: 'Manzana', tag: 'apple-timer',
+    palettes: [
+      { id: 'apple-metal', name: 'Metálica' },
+      { id: 'apple-plastic', name: 'Plástico' },
+      { id: 'apple-real', name: 'Realista' },
+      { id: 'apple-cartoon', name: 'Caricatura' },
+    ],
+  },
+  {
+    id: 'hourglass', name: 'Reloj de arena', tag: 'sand-glass',
+    palettes: [
+      { id: 'sand-real', name: 'Realista' },
+      { id: 'sand-toy', name: 'Juguete' },
+      { id: 'sand-silver', name: 'Plata' },
+      { id: 'sand-gold', name: 'Oro' },
+    ],
+  },
 ];
-export const DEFAULT_THEME = 'retro-mechanical';
+export const DEFAULT_GRAPHIC = 'knob';
 
 export const SWEEP = { from: -150, to: 150 };
 export const TAP = { maxMovePx: 6, maxMs: 350, capRadius: 0.3 };

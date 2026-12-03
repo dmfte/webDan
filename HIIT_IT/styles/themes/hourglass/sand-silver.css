@@ -1,0 +1,59 @@
+/* Palette: sand-silver ("Plata") — polished silver frame and white sand on
+   dark slate. */
+
+[data-theme="sand-silver"] {
+  /* Surfaces */
+  --app-bg:            #23272e;
+  --app-bg-texture:    radial-gradient(ellipse at 50% 0%, #3a414c, #23272e00 70%);
+  --plate-bg:          linear-gradient(180deg, #f4f5f6, #9aa0a6);
+  --plate-ink:         #23272e;
+  --plate-edge:        #00000080;
+  --ink-muted:         #a7aeb7;
+  --theme-color:       #23272e;
+
+  /* Hourglass */
+  --hg-frame-hi:       #fafbfc;
+  --hg-frame-lo:       #8d939a;
+  --hg-post-hi:        #ffffff;
+  --hg-post-lo:        #7c838b;
+  --hg-glass:          #ffffff14;
+  --hg-glass-edge:     #ffffff8c;
+  --hg-glass-shine:    #ffffffb3;
+  --hg-sand-hi:        #ffffff;
+  --hg-sand-lo:        #c9ced4;
+  --hg-rail:           #9aa0a6;
+  --hg-label:          #d9dde2;
+  --hg-handle:         #f4f5f6;
+  --hg-handle-edge:    #5c636b;
+  --hg-plate-ink:      #23272e;
+  --hg-plate-ink-shadow: #ffffffb3;
+  --hg-ground:         #00000099;
+  --hg-outline:        #00000000;
+  --hg-outline-width:  0px;
+
+  /* State */
+  --color-work-active: #ff7a45;
+  --color-rest-active: #4fd1c5;
+  --color-disabled-opacity: .5;
+  --focus-ring:        #8ab4ff;
+
+  /* Button */
+  --btn-bg:            radial-gradient(circle at 50% 30%, #fafbfc, #a4aab1 70%);
+  --btn-bg-running:    radial-gradient(circle at 50% 30%, #3a414c, #1a1d22 70%);
+  --btn-ink:           #23272e;
+  --btn-ink-running:   #ff8a5c;
+  --btn-edge:          #5c636b;
+  --btn-edge-running:  #0e1013;
+  --btn-sheen:         #ffffff80;
+  --btn-sub-running:   #d9dde2;
+
+  /* Menu */
+  --menu-bg:           #2c3139;
+  --menu-ink:          #e6e9ed;
+  --menu-backdrop:     #000000a6;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .16em;
+}

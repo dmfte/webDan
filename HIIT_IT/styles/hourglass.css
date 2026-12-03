@@ -1,0 +1,156 @@
+/* <sand-glass> — reads tokens only. */
+
+.hg {
+  --glow: transparent;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hg[data-name="work"] { --glow: var(--color-work-active); }
+.hg[data-name="rest"] { --glow: var(--color-rest-active); }
+
+.hg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Gradient stops */
+.hg-frame-hi { stop-color: var(--hg-frame-hi); }
+.hg-frame-lo { stop-color: var(--hg-frame-lo); }
+.hg-post-hi  { stop-color: var(--hg-post-hi); }
+.hg-post-lo  { stop-color: var(--hg-post-lo); }
+.hg-sand-hi  { stop-color: var(--hg-sand-hi); }
+.hg-sand-lo  { stop-color: var(--hg-sand-lo); }
+
+.hg-ground { fill: var(--hg-ground); }
+
+.hg-body {
+  transform-box: view-box;
+  transform-origin: 100px 96px;
+}
+.hg.is-active .hg-glass-edge {
+  stroke: var(--glow);
+  filter: drop-shadow(0 0 1.6cqi var(--glow));
+}
+.hg.is-flipping .hg-body {
+  rotate: 180deg;
+  transition: rotate var(--dur-flip) var(--ease-mech);
+}
+
+.hg-post,
+.hg-plate {
+  stroke: var(--hg-outline);
+  stroke-width: var(--hg-outline-width);
+}
+.hg-glass { fill: var(--hg-glass); }
+.hg-glass-edge {
+  fill: none;
+  stroke: var(--hg-glass-edge);
+  stroke-width: calc(1.6px + var(--hg-outline-width));
+  stroke-linejoin: round;
+}
+.hg-glass-shine {
+  fill: none;
+  stroke: var(--hg-glass-shine);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.hg-stream {
+  stroke: var(--hg-sand-lo);
+  stroke-width: 1.8;
+  stroke-dasharray: 2 2.5;
+  opacity: 0;
+}
+.hg.is-live.is-active .hg-stream {
+  opacity: 1;
+  animation: hg-fall 300ms linear infinite;
+}
+@keyframes hg-fall { to { stroke-dashoffset: -9; } }
+
+/* Rail + scale */
+.hg-rail {
+  stroke: var(--hg-rail);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.hg-tick { stroke: var(--hg-label); stroke-width: 1.2; }
+.hg-tick-minor { opacity: .6; }
+.hg-num {
+  fill: var(--hg-label);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 7.5px;
+  dominant-baseline: central;
+}
+.hg-scale { transition: opacity var(--dur-marker-swap) ease; }
+.hg-scale.is-entering, .hg-scale.is-leaving { opacity: 0; }
+.hg-level {
+  stroke: var(--hg-rail);
+  stroke-width: .8;
+  stroke-dasharray: 1.5 2;
+}
+.hg-handle {
+  fill: var(--hg-handle);
+  stroke: var(--hg-handle-edge);
+  stroke-width: 1.5;
+}
+.hg.is-live .hg-rail-g,
+sand-glass[disabled] .hg-rail-g { opacity: var(--color-disabled-opacity); }
+
+/* Drag surface: top bulb + rail */
+.hg-hit {
+  position: absolute;
+  left: 30%;
+  right: 0;
+  top: 8%;
+  height: 46%;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: ns-resize;
+}
+sand-glass[disabled] .hg-hit { cursor: default; }
+
+/* Readout on the base plate (tap = sec/min) */
+.hg-read {
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  top: 85%;
+  height: 11%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqi;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hg-plate-ink);
+  text-shadow: 0 1px 0 var(--hg-plate-ink-shadow);
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: translate var(--dur-press) ease, opacity 120ms ease;
+}
+.hg-read:active:not(:disabled) { translate: 0 1px; }
+.hg-read.is-inert, .hg-read:disabled { cursor: default; }
+.hg.is-flipping .hg-read { opacity: 0; }
+.hg-read .t-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 6cqi;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hg-read .t-unit {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 2.8cqi;
+  letter-spacing: var(--letter-label);
+}

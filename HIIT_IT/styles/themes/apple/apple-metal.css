@@ -1,0 +1,65 @@
+/* Palette: apple-metal ("Metálica") — brushed stainless-steel apple timer. */
+
+[data-theme="apple-metal"] {
+  /* Surfaces */
+  --app-bg:            #e7e8e9;
+  --app-bg-texture:    radial-gradient(ellipse at 50% 0%, #ffffffb3, #ffffff00 65%);
+  --plate-bg:          linear-gradient(180deg, #fbfbfb, #c9ccd0);
+  --plate-ink:         #1f2226;
+  --plate-edge:        #1f22264d;
+  --ink-muted:         #5a5f66;
+  --theme-color:       #e7e8e9;
+
+  /* Apple */
+  --apple-top-hi:      #ffffff;
+  --apple-top-mid:     #c4c8cc;
+  --apple-top-lo:      #6c7177;
+  --apple-bot-hi:      #f6f7f8;
+  --apple-bot-mid:     #b9bdc2;
+  --apple-bot-lo:      #656a70;
+  --apple-band-edge:   #2a2e3366;
+  --apple-shine:       #ffffffe6;
+  --apple-shine-crisp: #ffffff00;
+  --apple-ground:      #1f22264d;
+  --apple-stem:        #8d9298;
+  --apple-stem-lit:    #ffffffb3;
+  --apple-leaf-opacity: 0;
+  --apple-brush:       #3d4248;
+  --apple-brush-opacity: .16;
+  --apple-streak-opacity: 0;
+  --apple-speck-opacity: 0;
+  --apple-seam:        #17191c;
+  --apple-seam-lit:    #ffffffcc;
+  --apple-ink:         #141618;
+  --apple-ink-minor:   #3a3e43;
+  --apple-ink-shadow:  #ffffff99;
+  --apple-pointer:     #141618;
+  --apple-outline:     #00000000;
+  --apple-outline-width: 0;
+
+  /* State */
+  --color-work-active: #e8590c;
+  --color-rest-active: #1c9b84;
+  --color-disabled-opacity: .5;
+  --focus-ring:        #1f6fe0;
+
+  /* Button */
+  --btn-bg:            radial-gradient(circle at 50% 30%, #3e4349, #17191c 70%);
+  --btn-bg-running:    radial-gradient(circle at 50% 30%, #f4f5f6, #b9bdc2 70%);
+  --btn-ink:           #ffffff;
+  --btn-ink-running:   #c2410c;
+  --btn-edge:          #000000;
+  --btn-edge-running:  #6c7177;
+  --btn-sheen:         #ffffff33;
+  --btn-sub-running:   #1f2226;
+
+  /* Menu */
+  --menu-bg:           #f4f5f6;
+  --menu-ink:          #1f2226;
+  --menu-backdrop:     #1f222680;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .14em;
+}

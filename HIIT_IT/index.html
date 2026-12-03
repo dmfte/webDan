@@ -12,21 +12,37 @@
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-        // Apply the saved theme before first paint (no flash). Ids: src/config.js THEMES.
+        // Apply the saved graphic + palette before first paint (no flash).
+        // Ids and defaults mirror GRAPHICS in src/config.js.
         try {
-            var t = localStorage.getItem('hiit-it:theme');
-            if (/^[a-z0-9-]+$/.test(t || '')) document.documentElement.dataset.theme = t;
+            var defaults = { knob: 'retro-mechanical', apple: 'apple-metal', hourglass: 'sand-real' };
+            var g = localStorage.getItem('hiit-it:graphic');
+            if (!defaults[g]) g = 'knob';
+            var p = localStorage.getItem('hiit-it:palette:' + g)
+                || (g === 'knob' && localStorage.getItem('hiit-it:theme')) || defaults[g];
+            if (/^[a-z0-9-]+$/.test(p)) document.documentElement.dataset.theme = p;
+            document.documentElement.dataset.graphic = g;
         } catch (e) {}
     </script>
     <link rel="stylesheet" href="styles/tokens.css">
     <link rel="stylesheet" href="styles/fonts.css">
-    <link rel="stylesheet" href="styles/themes/retro-mechanical.css">
-    <link rel="stylesheet" href="styles/themes/lab-white.css">
-    <link rel="stylesheet" href="styles/themes/night-cockpit.css">
-    <link rel="stylesheet" href="styles/themes/kitchen-70s.css">
+    <link rel="stylesheet" href="styles/themes/knob/retro-mechanical.css">
+    <link rel="stylesheet" href="styles/themes/knob/lab-white.css">
+    <link rel="stylesheet" href="styles/themes/knob/night-cockpit.css">
+    <link rel="stylesheet" href="styles/themes/knob/kitchen-70s.css">
+    <link rel="stylesheet" href="styles/themes/apple/apple-metal.css">
+    <link rel="stylesheet" href="styles/themes/apple/apple-plastic.css">
+    <link rel="stylesheet" href="styles/themes/apple/apple-real.css">
+    <link rel="stylesheet" href="styles/themes/apple/apple-cartoon.css">
+    <link rel="stylesheet" href="styles/themes/hourglass/sand-real.css">
+    <link rel="stylesheet" href="styles/themes/hourglass/sand-toy.css">
+    <link rel="stylesheet" href="styles/themes/hourglass/sand-silver.css">
+    <link rel="stylesheet" href="styles/themes/hourglass/sand-gold.css">
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/layout.css">
     <link rel="stylesheet" href="styles/dial.css">
+    <link rel="stylesheet" href="styles/apple.css">
+    <link rel="stylesheet" href="styles/hourglass.css">
     <link rel="stylesheet" href="styles/button.css">
     <link rel="stylesheet" href="styles/menu.css">
     <script type="module" src="src/main.js"></script>
@@ -77,8 +93,13 @@
                 <p class="hint">Cómo avisa la sesión de cada cambio de fase. Los diales siempre vibran al girarlos.</p>
                 <p class="hint hint-warn" id="alert-novibe" hidden>Este dispositivo no vibra (p. ej. iPhone o escritorio): solo sonará.</p>
             </fieldset>
+            <fieldset class="menu-group" id="graphic-group">
+                <legend>Gráfico</legend>
+                <div class="seg" id="graphic-list"></div>
+                <p class="hint" id="graphic-locked" hidden>Detén la sesión para cambiar de gráfico.</p>
+            </fieldset>
             <fieldset class="menu-group theme-picker">
-                <legend>Estilo</legend>
+                <legend>Paleta</legend>
                 <div class="theme-list" id="theme-list"></div>
             </fieldset>
         </div>

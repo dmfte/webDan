@@ -1,0 +1,67 @@
+/* Palette: apple-cartoon ("Caricatura") — flat colours, thick ink outline,
+   crisp white highlight. */
+
+[data-theme="apple-cartoon"] {
+  /* Surfaces */
+  --app-bg:            #fff3d1;
+  --app-bg-texture:    radial-gradient(circle, #ffb3471f 2px, #00000000 2.5px) 0 0 / 18px 18px;
+  --plate-bg:          #2b1b1b;
+  --plate-ink:         #fff3d1;
+  --plate-edge:        #2b1b1b;
+  --ink-muted:         #6b4a3a;
+  --theme-color:       #fff3d1;
+
+  /* Apple */
+  --apple-top-hi:      #ff6b5e;
+  --apple-top-mid:     #ff4136;
+  --apple-top-lo:      #d92b22;
+  --apple-bot-hi:      #ff5a4e;
+  --apple-bot-mid:     #f0362c;
+  --apple-bot-lo:      #c9241c;
+  --apple-band-edge:   #00000000;
+  --apple-shine:       #ffffff00;
+  --apple-shine-crisp: #ffffff;
+  --apple-ground:      #2b1b1b33;
+  --apple-stem:        #7a4a26;
+  --apple-stem-lit:    #00000000;
+  --apple-leaf:        #5ccc4e;
+  --apple-leaf-vein:   #2b1b1b;
+  --apple-leaf-opacity: 1;
+  --apple-brush-opacity: 0;
+  --apple-streak-opacity: 0;
+  --apple-speck-opacity: 0;
+  --apple-seam:        #2b1b1b;
+  --apple-seam-lit:    #00000000;
+  --apple-ink:         #ffffff;
+  --apple-ink-minor:   #ffe0dc;
+  --apple-ink-shadow:  #2b1b1b;
+  --apple-pointer:     #2b1b1b;
+  --apple-outline:     #2b1b1b;
+  --apple-outline-width: 4;
+
+  /* State */
+  --color-work-active: #ff4136;
+  --color-rest-active: #2ecc40;
+  --color-disabled-opacity: .5;
+  --focus-ring:        #2f7de1;
+
+  /* Button */
+  --btn-bg:            #2f7de1;
+  --btn-bg-running:    #ffdc00;
+  --btn-ink:           #ffffff;
+  --btn-ink-running:   #2b1b1b;
+  --btn-edge:          #2b1b1b;
+  --btn-edge-running:  #2b1b1b;
+  --btn-sheen:         #ffffff59;
+  --btn-sub-running:   #2b1b1b;
+
+  /* Menu */
+  --menu-bg:           #fffaf0;
+  --menu-ink:          #2b1b1b;
+  --menu-backdrop:     #2b1b1b80;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .1em;
+}

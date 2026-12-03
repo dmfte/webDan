@@ -17,15 +17,22 @@ export function load() {
   }
 }
 
-const THEME_KEY = 'hiit-it:theme';
+const GRAPHIC_KEY = 'hiit-it:graphic';
+const paletteKey = (graphic) => `hiit-it:palette:${graphic}`;
+const LEGACY_THEME_KEY = 'hiit-it:theme'; // knob palette before graphics existed
 
-export function loadTheme() {
-  try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+function get(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function set(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* private mode */ }
 }
 
-export function saveTheme(id) {
-  try { localStorage.setItem(THEME_KEY, id); } catch { /* private mode */ }
-}
+export const loadGraphic = () => get(GRAPHIC_KEY);
+export const saveGraphic = (id) => set(GRAPHIC_KEY, id);
+export const loadPalette = (graphic) => get(paletteKey(graphic))
+  || (graphic === 'knob' ? get(LEGACY_THEME_KEY) : null);
+export const savePalette = (graphic, id) => set(paletteKey(graphic), id);
 
 export function save(settings) {
   try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* private mode */ }

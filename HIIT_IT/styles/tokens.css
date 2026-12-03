@@ -35,6 +35,57 @@
   --dial-cap-shadow:   inset 0 2px 6px rgb(0 0 0 / .7);
   --dial-cap-press-depth: 2px;
 
+  /* Apple graphic */
+  --apple-top-hi:      rgb(250 250 250);
+  --apple-top-mid:     rgb(190 190 190);
+  --apple-top-lo:      rgb(110 110 110);
+  --apple-bot-hi:      rgb(240 240 240);
+  --apple-bot-mid:     rgb(180 180 180);
+  --apple-bot-lo:      rgb(100 100 100);
+  --apple-band-edge:   rgb(0 0 0 / .25);
+  --apple-shine:       rgb(255 255 255 / .8);
+  --apple-shine-crisp: transparent;
+  --apple-ground:      rgb(0 0 0 / .3);
+  --apple-stem:        rgb(120 120 120);
+  --apple-stem-lit:    rgb(255 255 255 / .5);
+  --apple-leaf:        rgb(80 150 60);
+  --apple-leaf-vein:   rgb(40 90 30);
+  --apple-leaf-opacity: 0;
+  --apple-brush:       rgb(0 0 0);
+  --apple-brush-opacity: 0;
+  --apple-streak:      rgb(255 200 80);
+  --apple-streak-opacity: 0;
+  --apple-speck:       rgb(255 240 200);
+  --apple-speck-opacity: 0;
+  --apple-seam:        rgb(30 30 30);
+  --apple-seam-lit:    rgb(255 255 255 / .5);
+  --apple-ink:         rgb(20 20 20);
+  --apple-ink-minor:   rgb(60 60 60);
+  --apple-ink-shadow:  rgb(255 255 255 / .4);
+  --apple-pointer:     rgb(20 20 20);
+  --apple-outline:     transparent;
+  --apple-outline-width: 0;
+
+  /* Hourglass graphic */
+  --hg-frame-hi:       rgb(140 90 55);
+  --hg-frame-lo:       rgb(75 45 22);
+  --hg-post-hi:        rgb(160 105 65);
+  --hg-post-lo:        rgb(90 52 26);
+  --hg-glass:          rgb(255 255 255 / .1);
+  --hg-glass-edge:     rgb(255 255 255 / .45);
+  --hg-glass-shine:    rgb(255 255 255 / .5);
+  --hg-sand-hi:        rgb(233 207 156);
+  --hg-sand-lo:        rgb(200 164 106);
+  --hg-rail:           rgb(60 42 28);
+  --hg-label:          rgb(60 42 28);
+  --hg-handle:         rgb(233 207 156);
+  --hg-handle-edge:    rgb(75 45 22);
+  --hg-plate-ink:      rgb(243 226 195);
+  --hg-plate-ink-shadow: rgb(0 0 0 / .4);
+  --hg-ground:         rgb(0 0 0 / .3);
+  --hg-outline:        transparent;
+  --hg-outline-width:  0px;
+
   /* State */
   --color-work-active: rgb(228 87 46);
   --color-rest-active: rgb(58 161 126);
@@ -66,6 +117,7 @@
   --dur-press:         120ms;
   --dur-marker-swap:   180ms;
   --dur-rewind:        300ms;
+  --dur-flip:          600ms;
   --ease-mech:         cubic-bezier(.3, 1.4, .5, 1);
 
   /* Layout */
@@ -79,5 +131,6 @@
     --dur-press: 0ms;
     --dur-marker-swap: 0ms;
     --dur-rewind: 0ms;
+    --dur-flip: 0ms;
   }
 }

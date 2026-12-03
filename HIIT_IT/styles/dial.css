@@ -149,7 +149,7 @@ retro-dial[disabled] .rd-knob { cursor: default; }
 .rd-cap.is-inert, retro-dial[disabled] .rd-cap { cursor: default; }
 .rd-cap:disabled { opacity: 1; }
 
-.rd-value {
+.rd-cap .t-value {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 7.6cqi;
@@ -157,7 +157,7 @@ retro-dial[disabled] .rd-knob { cursor: default; }
   font-variant-numeric: tabular-nums;
   letter-spacing: -.02em;
 }
-.rd-unit {
+.rd-cap .t-unit {
   font-family: var(--font-label);
   font-weight: 500;
   font-size: 2.6cqi;

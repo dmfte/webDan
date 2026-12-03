@@ -1,0 +1,59 @@
+/* Palette: sand-toy ("Juguete") — chunky toy plastic: red caps, yellow
+   posts, pink sand and thick navy outlines. */
+
+[data-theme="sand-toy"] {
+  /* Surfaces */
+  --app-bg:            #e8f4ff;
+  --app-bg-texture:    radial-gradient(circle, #3a86ff1f 3px, #00000000 3.5px) 0 0 / 26px 26px;
+  --plate-bg:          #1d3557;
+  --plate-ink:         #ffd23f;
+  --plate-edge:        #1d3557;
+  --ink-muted:         #3d5a80;
+  --theme-color:       #e8f4ff;
+
+  /* Hourglass */
+  --hg-frame-hi:       #ff5a5a;
+  --hg-frame-lo:       #d62828;
+  --hg-post-hi:        #ffe066;
+  --hg-post-lo:        #f2b705;
+  --hg-glass:          #bfe6ff66;
+  --hg-glass-edge:     #1d3557;
+  --hg-glass-shine:    #ffffffe6;
+  --hg-sand-hi:        #ff8fc0;
+  --hg-sand-lo:        #e0479e;
+  --hg-rail:           #1d3557;
+  --hg-label:          #1d3557;
+  --hg-handle:         #ffd23f;
+  --hg-handle-edge:    #1d3557;
+  --hg-plate-ink:      #ffffff;
+  --hg-plate-ink-shadow: #1d3557;
+  --hg-ground:         #1d355733;
+  --hg-outline:        #1d3557;
+  --hg-outline-width:  2.5px;
+
+  /* State */
+  --color-work-active: #ff3d3d;
+  --color-rest-active: #06d6a0;
+  --color-disabled-opacity: .5;
+  --focus-ring:        #ff8800;
+
+  /* Button */
+  --btn-bg:            #3a86ff;
+  --btn-bg-running:    #ffd23f;
+  --btn-ink:           #ffffff;
+  --btn-ink-running:   #d62828;
+  --btn-edge:          #1d3557;
+  --btn-edge-running:  #1d3557;
+  --btn-sheen:         #ffffff59;
+  --btn-sub-running:   #1d3557;
+
+  /* Menu */
+  --menu-bg:           #f6fbff;
+  --menu-ink:          #1d3557;
+  --menu-backdrop:     #1d355780;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .1em;
+}
