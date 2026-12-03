@@ -24,8 +24,11 @@
   --dial-number:       rgb(17 17 17);
   --dial-knob:         rgb(42 42 42);
   --dial-knob-grip:    rgb(26 26 26);
-  --dial-knob-sheen:   rgb(255 255 255 / .12);
   --dial-knob-shadow:  0 4px 10px rgb(0 0 0 / .5);
+  --dial-groove-shade: rgb(0 0 0 / .85);
+  --dial-groove-lit:   rgb(255 255 255 / .14);
+  --dial-light-top:    rgb(255 255 255 / .07);
+  --dial-shade-bottom: rgb(0 0 0 / .3);
   --dial-pointer:      rgb(221 34 34);
   --dial-cap-bg:       rgb(28 28 28);
   --dial-cap-ink:      rgb(245 245 245);
@@ -47,9 +50,6 @@
   --btn-edge-running:  rgb(17 17 17);
   --btn-sheen:         rgb(255 255 255 / .15);
 
-  /* Drawer */
-  --drawer-bg:         rgb(40 40 40);
-  --drawer-backdrop:   rgb(0 0 0 / .55);
 
   /* Type */
   --font-display:      ui-monospace, monospace;

@@ -59,27 +59,54 @@ retro-dial[disabled] .rd:not(.is-active) .rd-scale { opacity: var(--color-disabl
   dominant-baseline: central;
 }
 
-/* Knob: rotates; knurled edge + painted pointer */
+/* Knob: rotates; knurled edge + engraved pointer.
+   --angle is a registered <angle> so the lighting below can counter-rotate
+   with sin()/cos() and stay fixed in screen space (light from the top). */
+@property --angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -150deg;
+}
+
 .rd-knob {
+  --sx: sin(var(--angle));
+  --cy: cos(var(--angle));
   position: absolute;
   inset: 14%;
   border-radius: 50%;
   touch-action: none;
   cursor: grab;
-  transform: rotate(var(--angle, -150deg));
-  transition: transform 70ms ease-out;
+  transform: rotate(var(--angle));
+  transition: --angle 70ms ease-out;
   background:
-    radial-gradient(circle at 50% 22%, var(--dial-knob-sheen), transparent 55%),
-    radial-gradient(circle closest-side, var(--dial-knob) 0 84%, transparent 85%),
-    repeating-conic-gradient(var(--dial-knob-grip) 0deg 3deg, var(--dial-knob) 3deg 6deg);
+    /* screen-fixed light: bright top, shaded bottom */
+    linear-gradient(calc(180deg - var(--angle)), var(--dial-light-top), transparent 45%, var(--dial-shade-bottom)),
+    /* smooth face with a cut ring where the knurling starts */
+    radial-gradient(circle closest-side,
+      var(--dial-knob) 0 81%,
+      var(--dial-groove-shade) 82%,
+      var(--dial-knob-grip) 83%,
+      var(--dial-groove-lit) 84.5%,
+      transparent 85.5%),
+    /* depth: grooves darken toward the rim */
+    radial-gradient(circle closest-side, transparent 86%, var(--dial-groove-shade) 100%),
+    /* knurling: V-cut grooves (shadowed wall, floor, lit wall) */
+    repeating-conic-gradient(
+      var(--dial-knob) 0deg 1.8deg,
+      var(--dial-groove-shade) 2.6deg,
+      var(--dial-knob-grip) 3.2deg 4.4deg,
+      var(--dial-groove-lit) 5deg,
+      var(--dial-knob) 5.5deg 6deg);
   box-shadow: var(--dial-knob-shadow);
 }
 .rd-knob:active { cursor: grabbing; }
 .rd-knob:focus-visible { outline-offset: 4px; }
 .rd.is-live .rd-knob { transition: none; }
-.rd.is-rewinding .rd-knob { transition: transform var(--dur-rewind) var(--ease-mech); }
+.rd.is-rewinding .rd-knob { transition: --angle var(--dur-rewind) var(--ease-mech); }
 retro-dial[disabled] .rd-knob { cursor: default; }
 
+/* Pointer: a channel cut into the bakelite, filled with red paint.
+   Shadow on the upper wall, light catching the lower lip (screen space). */
 .rd-pointer {
   position: absolute;
   left: 50%;
@@ -89,7 +116,11 @@ retro-dial[disabled] .rd-knob { cursor: default; }
   translate: -50% 0;
   border-radius: 99px;
   background: var(--dial-pointer);
-  box-shadow: 0 0 0 1px var(--dial-knob-grip);
+  box-shadow:
+    inset calc(var(--sx) * 2.5px) calc(var(--cy) * 2.5px) 2px var(--dial-groove-shade),
+    inset calc(var(--sx) * -1px) calc(var(--cy) * -1px) 1px var(--dial-groove-lit),
+    calc(var(--sx) * 1px) calc(var(--cy) * 1px) 0 var(--dial-groove-lit),
+    calc(var(--sx) * -1px) calc(var(--cy) * -1px) 0 var(--dial-knob-grip);
 }
 
 /* Center cap: push button (inner 30% of the dial) */

@@ -42,8 +42,11 @@
   --dial-number:       #1b1a16;
   --dial-knob:         #1d1c1a;
   --dial-knob-grip:    #050505;
-  --dial-knob-sheen:   #ffffff24;
   --dial-knob-shadow:  0 6px 12px #000000a6, 0 1px 2px #000000b3;
+  --dial-groove-shade: #000000d9;
+  --dial-groove-lit:   #ffffff1c;
+  --dial-light-top:    #ffffff14;
+  --dial-shade-bottom: #0000004d;
   --dial-pointer:      #c8321f;
   --dial-cap-bg:       radial-gradient(circle at 50% 35%, #2c2b28, #121210 70%);
   --dial-cap-ink:      #efe6d0;
@@ -65,9 +68,6 @@
   --btn-edge-running:  #10100e;
   --btn-sheen:         #ffffff2e;
 
-  /* Drawer */
-  --drawer-bg:         #34362f;
-  --drawer-backdrop:   #0a0b08b3;
 
   /* Type */
   --font-display:      "IBM Plex Mono", ui-monospace, monospace;

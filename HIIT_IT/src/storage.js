@@ -10,7 +10,6 @@ export function load() {
       work: { ...DEFAULTS.work, ...saved.work },
       rest: { ...DEFAULTS.rest, ...saved.rest },
       rounds: { ...DEFAULTS.rounds, ...saved.rounds },
-      vibeMs: Number.isFinite(saved.vibeMs) ? saved.vibeMs : DEFAULTS.vibeMs,
     };
   } catch {
     return structuredClone(DEFAULTS);

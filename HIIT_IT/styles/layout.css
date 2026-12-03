@@ -8,7 +8,8 @@
 }
 .plate-title { font-size: 1rem; }
 .plate-warn { font-size: .7rem; }
-.topbar .icon-btn { margin-left: auto; }
+.topbar { min-height: calc(env(safe-area-inset-top) + 60px); }
+.plate-warn { margin-left: auto; }
 
 /* Mobile first: stacked full-width dials, sticky full-width bar */
 .dials {

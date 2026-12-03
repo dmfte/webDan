@@ -1,7 +1,7 @@
 // Wires dials, engine, audio and UI together. App states:
 // idle -> leadIn -> running -> finished -> idle (Stop from any active state -> idle).
 import './components/retro-dial.js';
-import { AUDIO, HAPTICS } from './config.js';
+import { AUDIO } from './config.js';
 import {
   buildTimeline, cuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
 } from './engine/timeline.js';
@@ -56,14 +56,12 @@ for (const key of ['work', 'rest', 'rounds']) {
   dials[key].unit = saved[key].unit;
   dials[key].value = saved[key].value;
 }
-haptics.setTickMs(saved.vibeMs);
 
 function persist() {
   storage.save({
     work: { value: dials.work.value, unit: dials.work.unit },
     rest: { value: dials.rest.value, unit: dials.rest.unit },
     rounds: { value: dials.rounds.value, unit: 'rounds' },
-    vibeMs: haptics.getTickMs(),
   });
 }
 
@@ -199,31 +197,6 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   toggle();
 });
-
-// ---- settings drawer (temp): vibration calibration ------------------------
-
-const drawer = $('#settings');
-const vibeInput = $('#vibe-ms');
-const vibeOut = $('#vibe-ms-out');
-vibeInput.min = HAPTICS.vibeMin;
-vibeInput.max = HAPTICS.vibeMax;
-vibeInput.value = haptics.getTickMs();
-const showVibe = () => {
-  const ms = Number(vibeInput.value);
-  vibeOut.textContent = ms === 0 ? 'apagada' : `${ms} ms`;
-};
-showVibe();
-vibeInput.addEventListener('input', () => {
-  haptics.setTickMs(Number(vibeInput.value));
-  showVibe();
-  haptics.tick();
-});
-vibeInput.addEventListener('change', persist);
-$('#vibe-test').addEventListener('click', () => haptics.preview());
-$('#vibe-unsupported').hidden = haptics.supported;
-$('#open-settings').addEventListener('click', () => drawer.showModal());
-$('#close-settings').addEventListener('click', () => drawer.close());
-drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
 
 // ---- boot -----------------------------------------------------------------
 

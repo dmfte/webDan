@@ -37,7 +37,6 @@ export const DEFAULTS = {
   work: { value: 30, unit: 'sec' },
   rest: { value: 15, unit: 'sec' },
   rounds: { value: 8, unit: 'rounds' },
-  vibeMs: 8,
 };
 
 // Keys map to files under ./sounds/. Change names/formats here only.
@@ -57,10 +56,9 @@ export const AUDIO = {
 };
 
 export const HAPTICS = {
+  tickMs: 15,
   tickThrottleMs: 25,
   thunkMs: 25,
-  vibeMin: 0,
-  vibeMax: 40,
 };
 
 export const SWEEP = { from: -150, to: 150 };
