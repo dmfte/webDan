@@ -42,6 +42,9 @@
   line-height: 1.1;
 }
 
+.go-btn[data-state="leadIn"] .go-sub,
+.go-btn[data-state="running"] .go-sub { color: var(--btn-sub-running); }
+
 .go-sub {
   font-family: var(--font-display);
   font-weight: 500;

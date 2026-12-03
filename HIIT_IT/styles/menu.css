@@ -1,0 +1,154 @@
+/* Config menu: bottom sheet on mobile, centered panel on desktop. */
+
+.menu {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--menu-bg);
+  color: var(--menu-ink);
+  box-shadow: 0 -8px 30px var(--plate-edge);
+}
+.menu::backdrop { background: var(--menu-backdrop); }
+.menu[open] { animation: menu-in var(--dur-marker-swap) ease-out; }
+@keyframes menu-in { from { translate: 0 30%; opacity: 0; } }
+
+.menu-body {
+  display: grid;
+  gap: 16px;
+  padding: 18px var(--gap) calc(24px + env(safe-area-inset-bottom));
+}
+.menu-head { display: flex; align-items: center; justify-content: space-between; }
+
+.menu-group { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+.menu-group legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+  letter-spacing: var(--letter-label);
+  text-transform: uppercase;
+}
+
+/* Segmented control */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--plate-edge);
+}
+.seg-opt { position: relative; cursor: pointer; }
+.seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.seg-opt span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.seg-opt input:checked + span {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow: inset 0 -3px 0 var(--btn-edge);
+}
+.seg-opt input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+.hint { font-size: .85rem; line-height: 1.4; opacity: .75; }
+.hint-warn { opacity: 1; color: var(--color-work-active); }
+
+.theme-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.theme-opt {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--plate-edge);
+  text-align: center;
+}
+.theme-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.theme-opt:has(input:checked) { box-shadow: inset 0 0 0 3px var(--dial-pointer); }
+.theme-opt:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.theme-name { font-size: .95rem; letter-spacing: .04em; }
+
+/* Mini preview, painted with the previewed theme's own tokens */
+.theme-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--app-bg-texture), var(--app-bg);
+}
+.sw-dial {
+  position: relative;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dial-bezel);
+  box-shadow: var(--dial-bezel-shadow);
+}
+.sw-dial::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: var(--dial-face);
+}
+.sw-knob {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  box-shadow: var(--dial-knob-shadow);
+  background:
+    radial-gradient(circle closest-side, var(--dial-knob) 0 80%, transparent 82%),
+    repeating-conic-gradient(var(--dial-knob-grip) 0deg 6deg, var(--dial-knob) 6deg 12deg);
+  rotate: 40deg;
+}
+.sw-knob::after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  top: 4%;
+  width: 8%;
+  height: 34%;
+  border-radius: 99px;
+  background: var(--dial-pointer);
+}
+.sw-btn {
+  width: 64%;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--btn-bg);
+  box-shadow: inset 0 -2px 0 var(--btn-edge);
+}
+
+@media (min-width: 768px) {
+  .menu {
+    margin: auto;
+    width: min(440px, 90vw);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px var(--plate-edge);
+  }
+  @keyframes menu-in { from { scale: .96; opacity: 0; } }
+}

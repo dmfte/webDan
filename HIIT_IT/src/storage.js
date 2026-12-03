@@ -10,10 +10,21 @@ export function load() {
       work: { ...DEFAULTS.work, ...saved.work },
       rest: { ...DEFAULTS.rest, ...saved.rest },
       rounds: { ...DEFAULTS.rounds, ...saved.rounds },
+      alerts: ['sound', 'vibrate', 'both'].includes(saved.alerts) ? saved.alerts : DEFAULTS.alerts,
     };
   } catch {
     return structuredClone(DEFAULTS);
   }
+}
+
+const THEME_KEY = 'hiit-it:theme';
+
+export function loadTheme() {
+  try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+}
+
+export function saveTheme(id) {
+  try { localStorage.setItem(THEME_KEY, id); } catch { /* private mode */ }
 }
 
 export function save(settings) {

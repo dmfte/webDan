@@ -1,0 +1,61 @@
+/* Theme: lab-white ("Laboratorio") — light-grey lab instrument, white enamel
+   face, pale knob, black cap and safety-orange pointer. Only sets token values. */
+
+[data-theme="lab-white"] {
+  /* Surfaces */
+  --app-bg:            #dfe2df;
+  --app-bg-texture:    linear-gradient(180deg, #ffffff66, #ffffff00 40%);
+  --plate-bg:          linear-gradient(180deg, #fbfbf9, #e3e5e2);
+  --plate-ink:         #23272a;
+  --plate-edge:        #2b303540;
+  --ink-muted:         #5c6368;
+  --theme-color:       #dfe2df;
+
+  /* Dial */
+  --dial-bezel:
+    radial-gradient(circle, #00000000 64%, #0000001f 70%, #00000000 71%),
+    conic-gradient(from 0deg, #fdfdfc, #c9ccc9 25%, #f4f5f3 50%, #c3c6c3 75%, #fdfdfc);
+  --dial-bezel-shadow: 0 10px 22px #2b303540, 0 2px 4px #2b303533, inset 0 0 0 1px #ffffffcc;
+  --dial-face:         #fbfbf8;
+  --dial-face-shadow:  #2b303533;
+  --dial-tick:         #1f2326;
+  --dial-tick-minor:   #8a9095;
+  --dial-number:       #1f2326;
+  --dial-knob:         #d9dcd9;
+  --dial-knob-grip:    #a9ada9;
+  --dial-knob-shadow:  0 6px 12px #2b303559, 0 1px 2px #2b303559;
+  --dial-groove-shade: #2b30358c;
+  --dial-groove-lit:   #ffffffd9;
+  --dial-light-top:    #ffffff59;
+  --dial-shade-bottom: #2b303526;
+  --dial-pointer:      #ff5a1f;
+  --dial-cap-bg:       radial-gradient(circle at 50% 35%, #383c40, #1b1e21 70%);
+  --dial-cap-ink:      #ffffff;
+  --dial-cap-shadow:   inset 0 3px 7px #000000b3, inset 0 -1px 0 #ffffff26, 0 0 0 2px #b7bbb7;
+  --dial-cap-press-depth: 2px;
+
+  /* State */
+  --color-work-active: #ff5a1f;
+  --color-rest-active: #1f9e8a;
+  --color-disabled-opacity: .45;
+  --focus-ring:        #1f6fe0;
+
+  /* Button */
+  --btn-bg:            radial-gradient(circle at 50% 30%, #f0642a, #c93d0a 70%);
+  --btn-bg-running:    radial-gradient(circle at 50% 30%, #3b4044, #1f2326 70%);
+  --btn-ink:           #ffffff;
+  --btn-ink-running:   #ff8a52;
+  --btn-edge:          #a8330a;
+  --btn-edge-running:  #2b3035;
+  --btn-sheen:         #ffffff40;
+
+  /* Menu */
+  --menu-bg:           #f6f7f5;
+  --menu-ink:          #23272a;
+  --menu-backdrop:     #2b303580;
+
+  /* Type */
+  --font-display:      "IBM Plex Mono", ui-monospace, monospace;
+  --font-label:        "Oswald", "Arial Narrow", sans-serif;
+  --letter-label:      .14em;
+}

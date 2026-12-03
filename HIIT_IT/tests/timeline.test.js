@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  buildTimeline, cuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
+  buildTimeline, cuesOf, vibeCuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
 } from '../src/engine/timeline.js';
 
 const keys = (cues) => cues.map((c) => `${c.key}@${c.at}`);
@@ -56,6 +56,29 @@ describe('pre-stop cue', () => {
   it('never starts before the final work interval', () => {
     const tl = buildTimeline({ workSec: 2, restSec: 5, rounds: 1, leadInSec: 3 });
     expect(cuesOf(tl, { preStopSec: 3 }).find((c) => c.key === 'pre-stop').at).toBe(3);
+  });
+});
+
+describe('vibeCuesOf', () => {
+  it('countdown, every phase start, final 3 s warning and finish', () => {
+    const tl = buildTimeline({ workSec: 10, restSec: 5, rounds: 2, leadInSec: 5 });
+    expect(keys(vibeCuesOf(tl))).toEqual([
+      'lead-in@0', 'countdown@2', 'countdown@3', 'countdown@4',
+      'work-start@5', 'rest-start@15', 'work-start@20',
+      'pre-stop@27', 'pre-stop@28', 'pre-stop@29', 'finish@30',
+    ]);
+  });
+
+  it('rest = 0: back-to-back work starts, no rest buzz', () => {
+    const tl = buildTimeline({ workSec: 5, restSec: 0, rounds: 2, leadInSec: 3 });
+    const k = keys(vibeCuesOf(tl));
+    expect(k.filter((c) => c.startsWith('work-start'))).toEqual(['work-start@3', 'work-start@8']);
+    expect(k.some((c) => c.startsWith('rest-start'))).toBe(false);
+  });
+
+  it('short final work keeps warnings inside it', () => {
+    const tl = buildTimeline({ workSec: 2, restSec: 5, rounds: 1, leadInSec: 3 });
+    expect(keys(vibeCuesOf(tl)).filter((c) => c.startsWith('pre-stop'))).toEqual(['pre-stop@4']);
   });
 });
 

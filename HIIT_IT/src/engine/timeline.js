@@ -55,6 +55,33 @@ export function cuesOf(timeline, { preStopSec = 0 } = {}) {
   return cues.sort((a, b) => a.at - b.at);
 }
 
+// Flat list of { key, at } vibration cues (keys index HAPTICS.patterns).
+// Mirrors the audio cues: lead-in countdown, every work/rest start, a
+// once-per-second warning in the last 3 s of the session, and finish.
+export function vibeCuesOf(timeline, { countdownSec = 3 } = {}) {
+  const cues = [];
+  const leadIn = timeline.find((s) => s.phase === 'lead-in');
+  if (leadIn) {
+    cues.push({ key: 'lead-in', at: leadIn.start });
+    for (let k = countdownSec; k >= 1; k--) {
+      const at = leadIn.end - k;
+      if (at > leadIn.start) cues.push({ key: 'countdown', at });
+    }
+  }
+  const works = timeline.filter((s) => s.phase === 'work');
+  for (const w of works) cues.push({ key: 'work-start', at: w.start });
+  for (const r of timeline.filter((s) => s.phase === 'rest')) cues.push({ key: 'rest-start', at: r.start });
+  const last = works[works.length - 1];
+  if (last) {
+    for (let k = countdownSec; k >= 1; k--) {
+      const at = last.end - k;
+      if (at > last.start) cues.push({ key: 'pre-stop', at });
+    }
+    cues.push({ key: 'finish', at: last.end });
+  }
+  return cues.sort((a, b) => a.at - b.at);
+}
+
 export function stateAt(timeline, elapsedSec) {
   const total = totalDuration(timeline);
   if (elapsedSec >= total) {

@@ -18,6 +18,11 @@ export function tick() {
   buzz(HAPTICS.tickMs);
 }
 
+export function pattern(p) {
+  if (!supported || !p?.length) return;
+  try { navigator.vibrate(p); } catch { /* blocked */ }
+}
+
 export function thunk() {
   buzz(HAPTICS.thunkMs);
 }

@@ -1,9 +1,9 @@
 // Wires dials, engine, audio and UI together. App states:
 // idle -> leadIn -> running -> finished -> idle (Stop from any active state -> idle).
 import './components/retro-dial.js';
-import { AUDIO } from './config.js';
+import { AUDIO, HAPTICS, THEMES, DEFAULT_THEME, ALERT_MODES } from './config.js';
 import {
-  buildTimeline, cuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
+  buildTimeline, cuesOf, vibeCuesOf, stateAt, totalDuration, leadInFromDuration, sessionSeconds,
 } from './engine/timeline.js';
 import { createClock } from './engine/clock.js';
 import * as audio from './audio.js';
@@ -25,7 +25,7 @@ const soundPlate = $('#sound-plate');
 const PHASE_TEXT = { 'lead-in': 'PREPÁRATE', work: 'TRABAJO', rest: 'DESCANSO' };
 
 let state = 'idle';
-let session = null; // { timeline, rounds, lastIndex }
+let session = null; // { timeline, rounds, lastIndex, vibeCues, vibeNext }
 let finishTimer = 0;
 let finishedTimer = 0;
 
@@ -56,12 +56,16 @@ for (const key of ['work', 'rest', 'rounds']) {
   dials[key].unit = saved[key].unit;
   dials[key].value = saved[key].value;
 }
+let alerts = saved.alerts;
+const wantsSound = () => alerts !== 'vibrate';
+const wantsVibe = () => alerts !== 'sound';
 
 function persist() {
   storage.save({
     work: { value: dials.work.value, unit: dials.work.unit },
     rest: { value: dials.rest.value, unit: dials.rest.unit },
     rounds: { value: dials.rounds.value, unit: 'rounds' },
+    alerts,
   });
 }
 
@@ -96,6 +100,7 @@ function renderButton(live) {
 
 function frame(elapsed) {
   if (!session) return;
+  fireVibes(elapsed);
   const st = stateAt(session.timeline, elapsed);
   if (st.done) { finish(); return; }
 
@@ -117,6 +122,16 @@ function frame(elapsed) {
   const round = Math.max(1, st.round);
   dials.rounds.showLive({ value: round, text: `${round}/${session.rounds}`, unitText: 'RONDA' });
   renderButton(st);
+}
+
+// Fire vibration cues that came due since the last frame. Cues more than
+// 0.6 s late (tab was hidden, rAF paused) are skipped, not replayed.
+function fireVibes(elapsed) {
+  const { vibeCues } = session;
+  while (session.vibeNext < vibeCues.length && vibeCues[session.vibeNext].at <= elapsed) {
+    const cue = vibeCues[session.vibeNext++];
+    if (elapsed - cue.at < 0.6) haptics.pattern(HAPTICS.patterns[cue.key]);
+  }
 }
 
 const clock = createClock({ onFrame: frame });
@@ -141,16 +156,19 @@ async function start() {
   });
   const timeline = buildTimeline({ ...s, leadInSec });
   const preStopSec = audio.duration('pre-stop');
-  session = { timeline, rounds: s.rounds, lastIndex: -1 };
+  session = {
+    timeline, rounds: s.rounds, lastIndex: -1,
+    vibeCues: wantsVibe() ? vibeCuesOf(timeline) : [], vibeNext: 0,
+  };
   state = 'leadIn';
   setDialsDisabled(true);
-  haptics.thunk();
+  if (!wantsVibe()) haptics.thunk();
   renderButton({ phase: 'lead-in', remainingInPhase: leadInSec, round: 0 });
 
   await unlocked;
   if (!session || session.timeline !== timeline) return; // stopped meanwhile
   const headroom = 0.1;
-  audio.schedule(cuesOf(timeline, { preStopSec }), audio.currentTime() + headroom);
+  if (wantsSound()) audio.schedule(cuesOf(timeline, { preStopSec }), audio.currentTime() + headroom);
   clock.start(headroom);
   // Backup in case rAF is paused in the background when the session ends.
   finishTimer = setTimeout(() => { if (session) frame(clock.elapsed()); },
@@ -198,10 +216,66 @@ document.addEventListener('keydown', (e) => {
   toggle();
 });
 
+// ---- config menu: theme picker ---------------------------------------------
+
+const configMenu = $('#config');
+const themeList = $('#theme-list');
+
+function applyTheme(id) {
+  const theme = THEMES.some((t) => t.id === id) ? id : DEFAULT_THEME;
+  document.documentElement.dataset.theme = theme;
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--theme-color').trim();
+  if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+  for (const input of themeList.querySelectorAll('input')) input.checked = input.value === theme;
+  return theme;
+}
+
+for (const { id, name } of THEMES) {
+  const label = document.createElement('label');
+  label.className = 'theme-opt';
+  label.innerHTML = `
+    <input type="radio" name="theme">
+    <span class="theme-swatch" aria-hidden="true">
+      <span class="sw-dial"><span class="sw-knob"></span></span>
+      <span class="sw-btn"></span>
+    </span>
+    <span class="theme-name"></span>`;
+  label.querySelector('input').value = id;
+  label.querySelector('.theme-swatch').dataset.theme = id;
+  label.querySelector('.theme-name').textContent = name;
+  themeList.append(label);
+}
+
+themeList.addEventListener('change', (e) => {
+  storage.saveTheme(applyTheme(e.target.value));
+  haptics.tick();
+});
+
+// Alerts: sound / vibration / both (session cues; dial detents always buzz).
+const alertList = $('#alert-list');
+for (const { id, name } of ALERT_MODES) {
+  const label = document.createElement('label');
+  label.className = 'seg-opt';
+  label.innerHTML = '<input type="radio" name="alerts"><span></span>';
+  label.querySelector('input').value = id;
+  label.querySelector('input').checked = id === alerts;
+  label.querySelector('span').textContent = name;
+  alertList.append(label);
+}
+$('#alert-novibe').hidden = haptics.supported;
+alertList.addEventListener('change', (e) => {
+  alerts = e.target.value;
+  persist();
+  if (wantsVibe()) haptics.pattern(HAPTICS.patterns['work-start']);
+});
+
+$('#open-config').addEventListener('click', () => configMenu.showModal());
+$('#close-config').addEventListener('click', () => configMenu.close());
+configMenu.addEventListener('click', (e) => { if (e.target === configMenu) configMenu.close(); });
+
 // ---- boot -----------------------------------------------------------------
 
-const themeColor = getComputedStyle(document.documentElement).getPropertyValue('--theme-color').trim();
-if (themeColor) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
+applyTheme(storage.loadTheme() || DEFAULT_THEME);
 
 renderButton();
 audio.loadSounds().then((ok) => { soundPlate.hidden = ok; });

@@ -1,26 +1,8 @@
 /* Theme: retro-mechanical — 1960s machine-shop / darkroom timer.
-   Only sets token values. */
+   Only sets token values. Selector works on any element so the theme
+   picker can preview it on a swatch. */
 
-@font-face {
-  font-family: "Oswald";
-  src: url("../../fonts/oswald-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Oswald";
-  src: url("../../fonts/oswald-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
-:root[data-theme="retro-mechanical"] {
+[data-theme="retro-mechanical"] {
   /* Surfaces */
   --app-bg:            #2b2d26;
   --app-bg-texture:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -68,6 +50,10 @@
   --btn-edge-running:  #10100e;
   --btn-sheen:         #ffffff2e;
 
+  /* Menu */
+  --menu-bg:           #34362f;
+  --menu-ink:          #efe6d0;
+  --menu-backdrop:     #0a0b08b3;
 
   /* Type */
   --font-display:      "IBM Plex Mono", ui-monospace, monospace;

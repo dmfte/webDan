@@ -1,5 +1,5 @@
 // Offline cache: app shell + sounds + fonts. Bump VERSION when files change.
-const VERSION = 'hiit-it-v2';
+const VERSION = 'hiit-it-v4';
 const SHELL = [
   './',
   './index.html',
@@ -19,7 +19,12 @@ const SHELL = [
   './styles/layout.css',
   './styles/dial.css',
   './styles/button.css',
+  './styles/menu.css',
+  './styles/fonts.css',
   './styles/themes/retro-mechanical.css',
+  './styles/themes/lab-white.css',
+  './styles/themes/night-cockpit.css',
+  './styles/themes/kitchen-70s.css',
   './fonts/oswald-latin-500-normal.woff2',
   './fonts/oswald-latin-600-normal.woff2',
   './fonts/ibm-plex-mono-latin-500-normal.woff2',

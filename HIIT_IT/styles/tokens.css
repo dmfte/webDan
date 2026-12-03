@@ -49,6 +49,12 @@
   --btn-edge:          rgb(136 17 17);
   --btn-edge-running:  rgb(17 17 17);
   --btn-sheen:         rgb(255 255 255 / .15);
+  --btn-sub-running:   var(--btn-ink);
+
+  /* Menu */
+  --menu-bg:           rgb(40 40 40);
+  --menu-ink:          rgb(238 238 238);
+  --menu-backdrop:     rgb(0 0 0 / .55);
 
 
   /* Type */
