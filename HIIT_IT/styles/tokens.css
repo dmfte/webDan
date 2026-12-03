@@ -1,0 +1,77 @@
+/* Token NAMES with neutral fallbacks. Themes (styles/themes/*.css) set the
+   real values; components only read tokens. Fallbacks avoid hex on purpose
+   so hex colors live only in theme files.
+
+   Breakpoint: --bp-desktop = 768px. Media queries use the literal because
+   custom properties don't work inside them. */
+:root {
+  /* Surfaces */
+  --app-bg:            rgb(34 34 34);
+  --app-bg-texture:    none;
+  --plate-bg:          rgb(51 51 51);
+  --plate-ink:         rgb(221 221 221);
+  --plate-edge:        rgb(0 0 0 / .4);
+  --ink-muted:         rgb(170 170 170);
+  --theme-color:       rgb(34 34 34);
+
+  /* Dial */
+  --dial-bezel:        rgb(153 153 153);
+  --dial-bezel-shadow: 0 6px 16px rgb(0 0 0 / .5);
+  --dial-face:         rgb(238 238 238);
+  --dial-face-shadow:  rgb(0 0 0 / .25);
+  --dial-tick:         rgb(17 17 17);
+  --dial-tick-minor:   rgb(68 68 68);
+  --dial-number:       rgb(17 17 17);
+  --dial-knob:         rgb(42 42 42);
+  --dial-knob-grip:    rgb(26 26 26);
+  --dial-knob-sheen:   rgb(255 255 255 / .12);
+  --dial-knob-shadow:  0 4px 10px rgb(0 0 0 / .5);
+  --dial-pointer:      rgb(221 34 34);
+  --dial-cap-bg:       rgb(28 28 28);
+  --dial-cap-ink:      rgb(245 245 245);
+  --dial-cap-shadow:   inset 0 2px 6px rgb(0 0 0 / .7);
+  --dial-cap-press-depth: 2px;
+
+  /* State */
+  --color-work-active: rgb(228 87 46);
+  --color-rest-active: rgb(58 161 126);
+  --color-disabled-opacity: .55;
+  --focus-ring:        rgb(255 200 0);
+
+  /* Button */
+  --btn-bg:            rgb(204 51 51);
+  --btn-bg-running:    rgb(51 51 51);
+  --btn-ink:           rgb(255 255 255);
+  --btn-ink-running:   rgb(255 120 90);
+  --btn-edge:          rgb(136 17 17);
+  --btn-edge-running:  rgb(17 17 17);
+  --btn-sheen:         rgb(255 255 255 / .15);
+
+  /* Drawer */
+  --drawer-bg:         rgb(40 40 40);
+  --drawer-backdrop:   rgb(0 0 0 / .55);
+
+  /* Type */
+  --font-display:      ui-monospace, monospace;
+  --font-label:        system-ui, sans-serif;
+  --letter-label:      .12em;
+
+  /* Motion */
+  --dur-press:         120ms;
+  --dur-marker-swap:   180ms;
+  --dur-rewind:        300ms;
+  --ease-mech:         cubic-bezier(.3, 1.4, .5, 1);
+
+  /* Layout */
+  --gap:               clamp(12px, 3vw, 32px);
+  --radius-plate:      6px;
+  --btn-height-mobile: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-marker-swap: 0ms;
+    --dur-rewind: 0ms;
+  }
+}

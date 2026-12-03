@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--app-bg-texture), var(--app-bg);
+  color: var(--plate-ink);
+  font-family: var(--font-label);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1, h2, p { margin: 0; }
+
+button { font: inherit; color: inherit; }
+
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Engraved-metal label plate */
+.plate {
+  display: inline-block;
+  padding: .3em .9em .25em;
+  background: var(--plate-bg);
+  color: var(--plate-ink);
+  border-radius: var(--radius-plate);
+  box-shadow: inset 0 1px 0 var(--btn-sheen), 0 1px 2px var(--plate-edge);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: var(--letter-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--plate-bg);
+  box-shadow: inset 0 1px 0 var(--btn-sheen), 0 2px 4px var(--plate-edge);
+  cursor: pointer;
+}
+.icon-btn svg { width: 100%; height: 100%; fill: var(--plate-ink); stroke: var(--plate-ink); stroke-width: 0; }
+#close-settings svg { fill: none; stroke-width: 2.5; stroke-linecap: round; }

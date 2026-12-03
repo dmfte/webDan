@@ -1,0 +1,58 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 12px) var(--gap) 4px;
+  max-width: min(100%, calc((100svh - 190px) * 1.5));
+  margin-inline: auto;
+}
+.plate-title { font-size: 1rem; }
+.plate-warn { font-size: .7rem; }
+.topbar .icon-btn { margin-left: auto; }
+
+/* Mobile first: stacked full-width dials, sticky full-width bar */
+.dials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--gap) var(--gap) 0;
+}
+
+.dial-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+retro-dial { display: block; width: 100%; aspect-ratio: 1; }
+
+.go-btn {
+  position: sticky;
+  bottom: 0;
+  margin: 0 calc(-1 * var(--gap));
+  min-height: calc(var(--btn-height-mobile) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 5;
+}
+
+@media (min-width: 768px) {
+  .dials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    max-width: min(100%, calc((100svh - 190px) * 1.5));
+    margin-inline: auto;
+    padding-bottom: var(--gap);
+  }
+
+  .go-btn {
+    position: relative;
+    grid-column: 2;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+}

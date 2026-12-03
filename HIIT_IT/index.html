@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="retro-mechanical">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Temporizador de intervalos (HIIT) con perillas mecánicas.">
+    <meta name="theme-color" content="">
+    <title>HIIT·IT</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/themes/retro-mechanical.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/dial.css">
+    <link rel="stylesheet" href="styles/button.css">
+    <link rel="stylesheet" href="styles/drawer.css">
+    <script type="module" src="src/main.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <h1 class="plate plate-title">HIIT·IT</h1>
+        <p class="plate plate-warn" id="sound-plate" hidden>SONIDO NO DISPONIBLE</p>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Ajustes de vibración">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/>
+            </svg>
+        </button>
+    </header>
+
+    <main class="dials">
+        <section class="dial-cell">
+            <h2 class="plate">TRABAJO</h2>
+            <retro-dial name="work" label="TRABAJO" units="sec,min" unit="sec" value="30"></retro-dial>
+        </section>
+        <section class="dial-cell">
+            <h2 class="plate">DESCANSO</h2>
+            <retro-dial name="rest" label="DESCANSO" units="sec,min" unit="sec" value="15"></retro-dial>
+        </section>
+        <section class="dial-cell">
+            <h2 class="plate">RONDAS</h2>
+            <retro-dial name="rounds" label="RONDAS" units="rounds" value="8"></retro-dial>
+        </section>
+
+        <button class="go-btn" id="go" type="button" data-state="idle">
+            <span class="go-label">INICIAR</span>
+            <span class="go-sub"></span>
+        </button>
+    </main>
+
+    <dialog class="drawer" id="settings" aria-labelledby="settings-title">
+        <div class="drawer-body">
+            <header class="drawer-head">
+                <h2 class="plate" id="settings-title">VIBRACIÓN</h2>
+                <button class="icon-btn" id="close-settings" type="button" aria-label="Cerrar ajustes">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </header>
+            <label class="field" for="vibe-ms">
+                <span class="field-label">Duración por muesca</span>
+                <output id="vibe-ms-out" for="vibe-ms"></output>
+            </label>
+            <input type="range" id="vibe-ms" step="1">
+            <p class="hint">Cada muesca del dial vibra este tiempo. 0 = sin vibración. El navegador no permite ajustar la fuerza del motor, solo la duración.</p>
+            <button class="small-btn" id="vibe-test" type="button">PROBAR</button>
+            <p class="hint hint-warn" id="vibe-unsupported" hidden>Este navegador no admite vibración (p. ej. Safari en iPhone o escritorio).</p>
+        </div>
+    </dialog>
+</body>
+
+</html>

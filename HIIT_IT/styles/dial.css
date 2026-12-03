@@ -1,0 +1,135 @@
+/* <retro-dial> — reads tokens only. Geometry is in % of the dial width. */
+
+.rd {
+  --glow: transparent;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rd[data-name="work"] { --glow: var(--color-work-active); }
+.rd[data-name="rest"] { --glow: var(--color-rest-active); }
+
+/* Bezel: fixed metallic ring */
+.rd-bezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dial-bezel);
+  box-shadow: var(--dial-bezel-shadow);
+  transition: box-shadow 200ms ease;
+}
+.rd.is-active .rd-bezel {
+  box-shadow: var(--dial-bezel-shadow), 0 0 0 .8cqi var(--glow), 0 0 6cqi var(--glow);
+}
+
+/* Face + scale (SVG, fixed) */
+.rd-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rd-face-disc {
+  fill: var(--dial-face);
+  filter: drop-shadow(0 0 2px var(--dial-face-shadow));
+}
+.rd-scale {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: opacity var(--dur-marker-swap) ease, transform var(--dur-marker-swap) ease;
+}
+.rd-scale.is-entering { opacity: 0; transform: rotate(-14deg); }
+.rd-scale.is-leaving  { opacity: 0; transform: rotate(14deg); }
+.rd[aria-disabled="true"] .rd-scale,
+retro-dial[disabled] .rd:not(.is-active) .rd-scale { opacity: var(--color-disabled-opacity); }
+
+.rd-arc { fill: none; stroke: var(--dial-tick-minor); stroke-width: .8; }
+.rd-tick { stroke: var(--dial-tick); stroke-width: 1.8; stroke-linecap: butt; }
+.rd-tick-minor { stroke: var(--dial-tick-minor); stroke-width: 1.1; }
+.rd-num {
+  fill: var(--dial-number);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 9.5px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Knob: rotates; knurled edge + painted pointer */
+.rd-knob {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+  transform: rotate(var(--angle, -150deg));
+  transition: transform 70ms ease-out;
+  background:
+    radial-gradient(circle at 50% 22%, var(--dial-knob-sheen), transparent 55%),
+    radial-gradient(circle closest-side, var(--dial-knob) 0 84%, transparent 85%),
+    repeating-conic-gradient(var(--dial-knob-grip) 0deg 3deg, var(--dial-knob) 3deg 6deg);
+  box-shadow: var(--dial-knob-shadow);
+}
+.rd-knob:active { cursor: grabbing; }
+.rd-knob:focus-visible { outline-offset: 4px; }
+.rd.is-live .rd-knob { transition: none; }
+.rd.is-rewinding .rd-knob { transition: transform var(--dur-rewind) var(--ease-mech); }
+retro-dial[disabled] .rd-knob { cursor: default; }
+
+.rd-pointer {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  width: 2.9%;
+  height: 26%;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: var(--dial-pointer);
+  box-shadow: 0 0 0 1px var(--dial-knob-grip);
+}
+
+/* Center cap: push button (inner 30% of the dial) */
+.rd-cap {
+  position: absolute;
+  inset: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6cqi;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dial-cap-bg);
+  color: var(--dial-cap-ink);
+  box-shadow: var(--dial-cap-shadow);
+  touch-action: none;
+  cursor: pointer;
+  transition: translate var(--dur-press) ease, box-shadow var(--dur-press) ease;
+}
+.rd-cap.is-pressed {
+  translate: 0 var(--dial-cap-press-depth);
+  box-shadow: var(--dial-cap-shadow), inset 0 4px 10px var(--dial-knob-grip);
+}
+.rd-cap.is-inert, retro-dial[disabled] .rd-cap { cursor: default; }
+.rd-cap:disabled { opacity: 1; }
+
+.rd-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 7.6cqi;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.rd-unit {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 2.6cqi;
+  letter-spacing: var(--letter-label);
+  opacity: .8;
+}

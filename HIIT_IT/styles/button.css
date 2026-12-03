@@ -1,0 +1,73 @@
+/* Start/Stop: chunky mechanical push button. Bar on mobile, round on desktop. */
+
+.go-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow:
+    inset 0 2px 0 var(--btn-sheen),
+    inset 0 -6px 0 var(--btn-edge),
+    0 -4px 14px var(--plate-edge);
+  cursor: pointer;
+  transition: translate var(--dur-press) ease, box-shadow var(--dur-press) ease;
+  container-type: inline-size;
+}
+
+.go-btn:active {
+  translate: 0 3px;
+  box-shadow:
+    inset 0 2px 8px var(--btn-edge),
+    inset 0 -2px 0 var(--btn-edge),
+    0 -2px 8px var(--plate-edge);
+}
+
+.go-btn[data-state="leadIn"],
+.go-btn[data-state="running"] {
+  background: var(--btn-bg-running);
+  color: var(--btn-ink-running);
+  --btn-edge: var(--btn-edge-running);
+}
+
+.go-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: var(--letter-label);
+  line-height: 1.1;
+}
+
+.go-sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  opacity: .85;
+  color: var(--btn-ink);
+}
+
+@media (min-width: 768px) {
+  .go-btn {
+    border-radius: 50%;
+    gap: 2cqi;
+    box-shadow:
+      inset 0 3px 0 var(--btn-sheen),
+      inset 0 -1.6cqi 0 var(--btn-edge),
+      0 0 0 1.4cqi var(--btn-edge-running),
+      0 10px 24px var(--plate-edge);
+  }
+  .go-btn:active {
+    box-shadow:
+      inset 0 2px 12px var(--btn-edge),
+      inset 0 -.6cqi 0 var(--btn-edge),
+      0 0 0 1.4cqi var(--btn-edge-running),
+      0 6px 14px var(--plate-edge);
+  }
+  .go-label { font-size: 11cqi; }
+  .go-sub { font-size: 4.2cqi; max-width: 80%; text-align: center; }
+}
